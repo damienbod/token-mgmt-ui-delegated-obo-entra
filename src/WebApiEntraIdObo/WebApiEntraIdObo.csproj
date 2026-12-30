@@ -9,15 +9,15 @@
 
   <ItemGroup>
 	  <PackageReference Include="Duende.IdentityModel" Version="8.1.0" />
-	  <PackageReference Include="Microsoft.Identity.Web" Version="4.18.0" />
+	  <PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
 
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
 
-    <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
     <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
-    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.2.0" />
     <PackageReference Include="Serilog.Sinks.ApplicationInsights" Version="5.0.1" />  
   </ItemGroup>
 
