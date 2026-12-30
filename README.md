@@ -8,6 +8,14 @@ ASP.NET Core Token Management using Microsoft On-Behalf-Of flow (delegated token
 
 ![ASP.NET Core access token management](https://github.com/damienbod/token-mgmt-ui-delegated-obo-entra/blob/main/images/context.png)
 
+The AppHost configures the OBO API using the `web-api-entraidobo-*` parameters in
+`src/TokenMgmt.AppHost/appsettings.json`. Set the scope to the downstream API's delegated
+scope (or its `.default` scope), and set the API base address to its HTTPS endpoint.
+When running `WebApiEntraIdObo` without the AppHost, provide `EntraID:Instance`,
+`EntraID:Domain`, `EntraID:TenantId`, `EntraID:ClientId`,
+`WebApiEntraIdObo:ScopeForAccessToken`, and `WebApiEntraIdObo:ApiBaseAddress`
+directly, for example through environment variables using `__` as the separator.
+
 ## Blogs in this series
 
 - [ASP.NET Core user delegated access token management](https://damienbod.com/2025/01/15/asp-net-core-user-delegated-access-token-management/)

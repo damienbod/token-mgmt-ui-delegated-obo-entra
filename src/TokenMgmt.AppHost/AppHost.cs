@@ -5,6 +5,13 @@ var entraDomain = builder.AddParameter("web-api-entraid-domain");
 var entraTenantId = builder.AddParameter("web-api-entraid-tenant-id");
 var entraClientId = builder.AddParameter("web-api-entraid-client-id");
 
+var oboEntraInstance = builder.AddParameter("web-api-entraidobo-instance");
+var oboEntraDomain = builder.AddParameter("web-api-entraidobo-domain");
+var oboEntraTenantId = builder.AddParameter("web-api-entraidobo-tenant-id");
+var oboEntraClientId = builder.AddParameter("web-api-entraidobo-client-id");
+var oboScope = builder.AddParameter("web-api-entraidobo-scope-for-access-token");
+var oboApiBaseAddress = builder.AddParameter("web-api-entraidobo-api-base-address");
+
 var webApiEntraId = builder.AddDotnetProject("web-api-entraid", "../WebApiEntraId/WebApiEntraId.csproj")
     .WithEnvironment("EntraID__Instance", entraInstance)
     .WithEnvironment("EntraID__Domain", entraDomain)
@@ -13,6 +20,12 @@ var webApiEntraId = builder.AddDotnetProject("web-api-entraid", "../WebApiEntraI
     .WithExternalHttpEndpoints();
 
 var webApiEntraIdObo = builder.AddDotnetProject("web-api-entraidobo", "../WebApiEntraIdObo/WebApiEntraIdObo.csproj")
+    .WithEnvironment("EntraID__Instance", oboEntraInstance)
+    .WithEnvironment("EntraID__Domain", oboEntraDomain)
+    .WithEnvironment("EntraID__TenantId", oboEntraTenantId)
+    .WithEnvironment("EntraID__ClientId", oboEntraClientId)
+    .WithEnvironment("WebApiEntraIdObo__ScopeForAccessToken", oboScope)
+    .WithEnvironment("WebApiEntraIdObo__ApiBaseAddress", oboApiBaseAddress)
     .WithReference(webApiEntraId)
     .WaitFor(webApiEntraId)
     .WithExternalHttpEndpoints();
