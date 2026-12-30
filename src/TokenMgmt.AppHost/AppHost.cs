@@ -9,6 +9,10 @@ var oboEntraInstance = builder.AddParameter("web-api-entraidobo-instance");
 var oboEntraDomain = builder.AddParameter("web-api-entraidobo-domain");
 var oboEntraTenantId = builder.AddParameter("web-api-entraidobo-tenant-id");
 var oboEntraClientId = builder.AddParameter("web-api-entraidobo-client-id");
+var oboEntraClientSecret = builder.AddParameterFromConfiguration(
+    "WebApiEntraIdOboEntraIDClientSecret",
+    "Parameter:WebApiEntraIdOboEntraIDClientSecret",
+    secret: true);
 var oboScope = builder.AddParameter("web-api-entraidobo-scope-for-access-token");
 var oboApiBaseAddress = builder.AddParameter("web-api-entraidobo-api-base-address");
 
@@ -33,6 +37,7 @@ var webApiEntraIdObo = builder.AddDotnetProject("web-api-entraidobo", "../WebApi
     .WithEnvironment("EntraID__Domain", oboEntraDomain)
     .WithEnvironment("EntraID__TenantId", oboEntraTenantId)
     .WithEnvironment("EntraID__ClientId", oboEntraClientId)
+    .WithEnvironment("EntraID__ClientSecret", oboEntraClientSecret)
     .WithEnvironment("WebApiEntraIdObo__ScopeForAccessToken", oboScope)
     .WithEnvironment("WebApiEntraIdObo__ApiBaseAddress", oboApiBaseAddress)
     .WithReference(webApiEntraId)
