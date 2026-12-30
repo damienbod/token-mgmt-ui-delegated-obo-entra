@@ -12,6 +12,15 @@ var oboEntraClientId = builder.AddParameter("web-api-entraidobo-client-id");
 var oboScope = builder.AddParameter("web-api-entraidobo-scope-for-access-token");
 var oboApiBaseAddress = builder.AddParameter("web-api-entraidobo-api-base-address");
 
+var razorEntraInstance = builder.AddParameter("razor-page-entraid-instance");
+var razorEntraDomain = builder.AddParameter("razor-page-entraid-domain");
+var razorEntraTenantId = builder.AddParameter("razor-page-entraid-tenant-id");
+var razorEntraClientId = builder.AddParameter("razor-page-entraid-client-id");
+var razorCallbackPath = builder.AddParameter("razor-page-entraid-callback-path");
+var razorSignedOutCallbackPath = builder.AddParameter("razor-page-entraid-signed-out-callback-path");
+var razorApiScope = builder.AddParameter("razor-page-entraid-api-scope-for-access-token");
+var razorApiBaseAddress = builder.AddParameter("razor-page-entraid-api-base-address");
+
 var webApiEntraId = builder.AddDotnetProject("web-api-entraid", "../WebApiEntraId/WebApiEntraId.csproj")
     .WithEnvironment("EntraID__Instance", entraInstance)
     .WithEnvironment("EntraID__Domain", entraDomain)
@@ -31,6 +40,14 @@ var webApiEntraIdObo = builder.AddDotnetProject("web-api-entraidobo", "../WebApi
     .WithExternalHttpEndpoints();
 
 builder.AddDotnetProject("razor-page-entraid", "../RazorPageEntraId/RazorPageEntraId.csproj")
+    .WithEnvironment("EntraID__Instance", razorEntraInstance)
+    .WithEnvironment("EntraID__Domain", razorEntraDomain)
+    .WithEnvironment("EntraID__TenantId", razorEntraTenantId)
+    .WithEnvironment("EntraID__ClientId", razorEntraClientId)
+    .WithEnvironment("EntraID__CallbackPath", razorCallbackPath)
+    .WithEnvironment("EntraID__SignedOutCallbackPath", razorSignedOutCallbackPath)
+    .WithEnvironment("WebApiEntraID__ScopeForAccessToken", razorApiScope)
+    .WithEnvironment("WebApiEntraID__ApiBaseAddress", razorApiBaseAddress)
     .WithReference(webApiEntraId)
     .WithReference(webApiEntraIdObo)
     .WaitFor(webApiEntraId)
